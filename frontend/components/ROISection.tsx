@@ -204,11 +204,11 @@ export default function ROISection() {
 
   const getCategoryColor = (category?: string) => {
     switch (category) {
-      case 'conversion': return 'from-purple-500 to-pink-500';
-      case 'revenue': return 'from-green-500 to-emerald-500';
-      case 'efficiency': return 'from-blue-500 to-cyan-500';
-      case 'engagement': return 'from-orange-500 to-yellow-500';
-      default: return 'from-purple-500 to-blue-500';
+      case 'conversion': return 'bg-purple-600';
+      case 'revenue': return 'bg-green-600';
+      case 'efficiency': return 'bg-blue-600';
+      case 'engagement': return 'bg-orange-600';
+      default: return 'bg-purple-600';
     }
   };
 
@@ -230,11 +230,11 @@ export default function ROISection() {
           transition={{ duration: 0.8 }}
         >
           <div className="inline-block px-6 py-2 bg-purple-500/10 border border-purple-500/30 rounded-full mb-6">
-            <span className="text-purple-400 text-sm font-medium uppercase tracking-wider">Measurable Results</span>
+            <span className="text-purple-400 text-sm font-medium uppercase tracking-wider">AI Success Stories</span>
           </div>
           
           <h1 className={`text-3xl md:text-5xl lg:text-6xl font-black mb-6 ${audiowide.className} text-white tracking-wide`}>
-            {roiData.main_heading}
+            AI Case Studies
           </h1>
           
           {roiData.sub_heading && (
@@ -333,7 +333,7 @@ export default function ROISection() {
                         <div>
                           <div className="flex items-center gap-3 mb-4">
                             {card.category && (
-                              <span className={`px-3 py-1.5 rounded-full text-xs font-bold uppercase tracking-wide text-white bg-gradient-to-r ${getCategoryColor(card.category)}`}>
+                              <span className={`px-3 py-1.5 rounded-full text-xs font-bold uppercase tracking-wide text-white ${getCategoryColor(card.category)}`}>
                                 {card.category}
                               </span>
                             )}
@@ -350,12 +350,7 @@ export default function ROISection() {
 
                           <div className="flex items-center gap-4 mb-6">
                             <div 
-                              className="text-5xl md:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-pink-400 to-purple-400"
-                              style={{
-                                WebkitBackgroundClip: 'text',
-                                WebkitTextFillColor: 'transparent',
-                                backgroundClip: 'text',
-                              }}
+                              className="text-5xl md:text-6xl font-black text-purple-400"
                             >
                               {card.value}
                             </div>
@@ -449,7 +444,7 @@ export default function ROISection() {
                                   </div>
                                   <div className="w-full bg-gray-800 rounded-full h-2 overflow-hidden">
                                     <div
-                                      className="bg-gradient-to-r from-purple-500 to-pink-500 h-2 rounded-full transition-all duration-500 ease-out"
+                                      className="bg-purple-500 h-2 rounded-full transition-all duration-500 ease-out"
                                       style={{ 
                                         width: `${Math.min(Math.max(metric.achievement_rate || 0, 0), 100)}%`,
                                         transform: 'translateZ(0)',
@@ -562,7 +557,7 @@ export default function ROISection() {
           
           <Link 
             href="/discovery-call"
-            className={`inline-flex items-center justify-center px-8 py-4 bg-gradient-to-r from-purple-600 to-purple-700 text-white font-semibold rounded-xl hover:from-purple-700 hover:to-purple-800 transition-all duration-300 shadow-lg shadow-purple-500/50 ${audiowide.className}`}
+            className={`inline-flex items-center justify-center px-8 py-4 bg-purple-600 text-white font-semibold rounded-xl hover:bg-purple-700 transition-all duration-300 shadow-lg ${audiowide.className}`}
           >
             Book AI Discovery Call
             <svg className="ml-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

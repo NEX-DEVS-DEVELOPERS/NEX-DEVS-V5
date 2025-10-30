@@ -589,3 +589,28 @@ nav {
   z-index: 1000 !important;
   width: 100% !important;
 }
+
+/* CRITICAL: Compact chatbot header buttons like second reference image */
+#chat-window header button,
+.nexious-chat-container header button,
+[class*="chatbot"] header button,
+#nexious-chat-container header button {
+  height: 28px !important;
+  width: 28px !important;
+  min-height: 28px !important;
+  min-width: 28px !important;
+  max-height: 28px !important;
+  max-width: 28px !important;
+  padding: 0 !important;
+}
+
+/* Compact icon sizes inside header buttons */
+#chat-window header button svg,
+.nexious-chat-container header button svg,
+[class*="chatbot"] header button svg,
+#nexious-chat-container header button svg {
+  width: 14px !important;
+  height: 14px !important;
+  max-width: 14px !important;
+  max-height: 14px !important;
+}

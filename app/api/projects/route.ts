@@ -3,6 +3,7 @@ import { Project } from './index';
 import neonDb from '@/backend/lib/neon'; // Neon PostgreSQL database (primary)
 import fs from 'fs';
 import path from 'path';
+import { withCache, invalidateCache } from '@/lib/api-cache';
 
 // Set a password for admin operations
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'nex-devs.org889123'
@@ -17,8 +18,8 @@ const isVercel = process.env.VERCEL === '1';
 const isProduction = process.env.NODE_ENV === 'production';
 const READ_ONLY_MODE = isVercel && isProduction;
 
-// GET all projects
-export async function GET(request: NextRequest) {
+// Internal GET handler
+async function getProjectsHandler(request: NextRequest) {
   try {
     // Add timestamp to force fresh data
     const timestamp = new Date().getTime();
@@ -130,6 +131,13 @@ export async function GET(request: NextRequest) {
     });
   }
 }
+
+// Wrap GET handler with caching - 5 minute TTL for projects
+export const GET = withCache(getProjectsHandler, {
+  ttl: 5 * 60 * 1000, // 5 minutes
+  tags: ['projects'],
+  staleWhileRevalidate: true // Serve stale data while revalidating
+});
 
 // POST to create a new project
 export async function POST(request: NextRequest) {
@@ -279,6 +287,10 @@ export async function POST(request: NextRequest) {
     
     console.log(`Successfully created project with ID ${result.id}`);
     
+    // Invalidate projects cache after creation
+    invalidateCache(['projects']);
+    console.log('[Cache] Invalidated projects cache after creation');
+    
     // Return success with the new project ID
     return NextResponse.json({
       success: true,
@@ -318,6 +330,10 @@ export async function PUT(request: NextRequest) {
       return NextResponse.json({ error: result.message }, { status: 500 });
     }
     
+    // Invalidate projects cache after update
+    invalidateCache(['projects']);
+    console.log('[Cache] Invalidated projects cache after update');
+    
     return NextResponse.json({ 
       success: true, 
       message: `Project with ID ${id} updated successfully`
@@ -352,6 +368,10 @@ export async function DELETE(request: NextRequest) {
     if (!result.success) {
       return NextResponse.json({ error: result.message }, { status: 500 });
     }
+    
+    // Invalidate projects cache after deletion
+    invalidateCache(['projects']);
+    console.log('[Cache] Invalidated projects cache after deletion');
     
     return NextResponse.json({ 
       success: true, 

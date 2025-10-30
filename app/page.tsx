@@ -661,21 +661,24 @@ export default function Home() {
                   description: "Advanced conversational agents built with transformer models that understand context, remember conversations, and provide human-like responses",
                   imagePath: "https://www.shutterstock.com/image-vector/chatbot-icon-line-vector-isolate-600nw-1841577400.jpg",
                   color: "purple",
-                  features: ["Large Language Model Integration", "Context-Aware Responses", "Custom Knowledge Base", "24/7 Availability"]
+                  features: ["Large Language Model Integration", "Context-Aware Responses", "Custom Knowledge Base", "24/7 Availability"],
+                  link: "/services/ai-model-development"
                 },
                 {
                   title: "Smart Website Automation",
                   description: "AI-driven websites that analyze user behavior to dynamically adapt content, layout, and functionality for maximum engagement",
                   imagePath: "https://www.seekpng.com/png/detail/107-1070746_desktop-computer-on-black-square-background-vector-desktop.png",
                   color: "blue",
-                  features: ["Behavior Pattern Recognition", "Personalized User Journeys", "A/B Testing Automation", "Predictive Content Delivery"]
+                  features: ["Behavior Pattern Recognition", "Personalized User Journeys", "A/B Testing Automation", "Predictive Content Delivery"],
+                  link: "/services/ai-automation"
                 },
                 {
                   title: "Business Process AI",
                   description: "Intelligent automation systems that streamline operations, analyze data patterns, and enable data-driven decision making",
                   imagePath: "https://www.shutterstock.com/image-vector/abstract-ai-logo-set-sleek-600nw-2590920659.jpg",
                   color: "amber",
-                  features: ["Workflow Intelligence", "Decision Support Systems", "Performance Analytics", "Anomaly Detection"]
+                  features: ["Workflow Intelligence", "Decision Support Systems", "Performance Analytics", "Anomaly Detection"],
+                  link: "/services/ai-automation"
                 }
               ].map((service, index) => (
                 <div
@@ -711,7 +714,7 @@ export default function Home() {
                       </p>
                     </div>
 
-                    <div className="space-y-3">
+                    <div className="space-y-3 mb-6">
                       {service.features.map((feature, idx) => (
                         <div key={idx} className="flex items-center gap-3 text-sm text-gray-300">
                           <span className="w-1.5 h-1.5 bg-purple-500 rounded-full group-hover:bg-purple-400 group-hover:animate-pulse transition-all"></span>
@@ -719,6 +722,15 @@ export default function Home() {
                         </div>
                       ))}
                     </div>
+
+                    {/* Learn More CTA */}
+                    <Link 
+                      href={service.link} 
+                      className="inline-flex items-center gap-2 mt-4 px-4 py-2 bg-purple-600/20 hover:bg-purple-600/40 border border-purple-500/30 hover:border-purple-500/60 rounded-lg text-purple-300 hover:text-purple-200 transition-all duration-300 group/btn"
+                    >
+                      <span className="text-sm font-medium">Learn More</span>
+                      <span className="transform group-hover/btn:translate-x-1 transition-transform duration-300">→</span>
+                    </Link>
                   </div>
 
                   {/* Technical scanlines effect */}

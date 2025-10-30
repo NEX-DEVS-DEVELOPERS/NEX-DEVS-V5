@@ -9,7 +9,9 @@
     "technologies": [
       "Next.js",
       "Tailwind CSS",
-      "TypeScript"
+      "TypeScript",
+      "automation",
+      "integration"
     ],
     "techDetails": {
       "frontend": "Next.js with TypeScript for type safety",
@@ -43,7 +45,11 @@
     "image": "/projects/0c3e9b24-ffb3-4f2f-8afe-00ccdbbd05a9.png",
     "category": "Web Development",
     "technologies": [
-      "AI MODEL FOR RESEARCH"
+      "AI MODEL FOR RESEARCH",
+      "AI",
+      "analytics",
+      "custom-ai",
+      "machine-learning"
     ],
     "link": "https://nex-webs-project-6.netlify.app/",
     "featured": true,
@@ -117,7 +123,10 @@
     "image": "/projects/c0e3e4a3-58ba-4e27-a61e-7dad197af43d.png",
     "category": "Web Development",
     "technologies": [
-      "GOOGLE DEEP THINK "
+      "GOOGLE DEEP THINK",
+      "AI",
+      "custom-ai",
+      "integration"
     ],
     "link": "https://3d-portfolio-showcase.vercel.app",
     "featured": true,
@@ -148,7 +157,11 @@
     "image": "/projects/1aef2df5-ec63-42c1-9c05-f37a1a4d152e.png",
     "category": "Web Development with AI Integration",
     "technologies": [
-      "WEB SEARCH "
+      "WEB SEARCH",
+      "AI",
+      "chatbot",
+      "custom-ai",
+      "nlp"
     ],
     "link": "https://3d-portfolio-showcase.vercel.app",
     "featured": true,
@@ -225,7 +238,10 @@
       "Next.js 14",
       "Tailwind CSS",
       "Prisma",
-      "MongoDB"
+      "MongoDB",
+      "dashboard",
+      "analytics",
+      "reporting"
     ],
     "techDetails": {
       "frontend": "Next.js 14 with App Router and React Server Components",
@@ -257,7 +273,10 @@
     "technologies": [
       "Figma",
       "Blender",
-      "After Effects"
+      "After Effects",
+      "AI",
+      "analytics",
+      "automation"
     ],
     "techDetails": {
       "design": "Figma for UI/UX with custom component library",
@@ -281,7 +300,10 @@
     "technologies": [
       "React",
       "TensorFlow.js",
-      "Node.js"
+      "Node.js",
+      "AI",
+      "automation",
+      "reporting"
     ],
     "techDetails": {
       "frontend": "React with responsive forms and visualization",

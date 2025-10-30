@@ -19,6 +19,73 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [showCallButton, setShowCallButton] = useState(true)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [servicesMenuOpen, setServicesMenuOpen] = useState(false)
+  const servicesMenuTimeoutRef = useRef<NodeJS.Timeout | null>(null)
+
+  // AI Services Data for Mega Menu
+  const aiServices = {
+    specialized: [
+      {
+        title: "AI-Powered Automation",
+        description: "RPA, IPA, and workflow automation",
+        icon: "🤖",
+        href: "/services/ai-automation"
+      },
+      {
+        title: "Custom AI Models",
+        description: "LLM fine-tuning and bespoke models",
+        icon: "🧠",
+        href: "/services/ai-model-development"
+      },
+      {
+        title: "AI Integration & Migration",
+        description: "Seamless AI system integration",
+        icon: "🔌",
+        href: "/services/ai-integration-migration"
+      }
+    ],
+    enterprise: [
+      {
+        title: "White-label AI Solutions",
+        description: "AI products for agencies",
+        icon: "🏷️",
+        href: "/services/white-label-ai"
+      },
+      {
+        title: "AI Analytics & Reporting",
+        description: "Predictive analytics dashboards",
+        icon: "📊",
+        href: "/services/ai-analytics"
+      }
+    ],
+    consulting: [
+      {
+        title: "AI Consulting & Strategy",
+        description: "Strategic AI guidance",
+        icon: "💼",
+        href: "/services/ai-consulting"
+      },
+      {
+        title: "AI Support & Training",
+        description: "Expert support and training",
+        icon: "🎓",
+        href: "/services/ai-support-training"
+      }
+    ]
+  }
+
+  const handleServicesMouseEnter = () => {
+    if (servicesMenuTimeoutRef.current) {
+      clearTimeout(servicesMenuTimeoutRef.current)
+    }
+    setServicesMenuOpen(true)
+  }
+
+  const handleServicesMouseLeave = () => {
+    servicesMenuTimeoutRef.current = setTimeout(() => {
+      setServicesMenuOpen(false)
+    }, 200)
+  }
 
   const handleNavClick = (e: React.MouseEvent, href: string) => {
     if (href === '/') {
@@ -47,10 +114,12 @@ export default function Navbar() {
     };
   }, [mobileMenuOpen]);
 
+  // Mobile menu state
+  const [mobileServicesExpanded, setMobileServicesExpanded] = useState(false)
+
   // Mobile menu items
   const mobileMenuItems = [
     ['Home', '/'],
-    ['What we offer', '/services'],
     ['About Me', '/about'],
     ['My Projects', '/work'],
     ['My Blogs', '/blog'],
@@ -155,16 +224,173 @@ export default function Navbar() {
         {/* Desktop Menu */}
         <div className="hidden md:flex items-center space-x-4">
           <div className="flex items-center space-x-4">
+            {/* Home Link */}
+            <div className="transform-gpu">
+              <Link 
+                href="/" 
+                className={`text-sm text-white/90 hover:text-white whitespace-nowrap transition-colors duration-200 ease-out tracking-wide ${audiowide.className}`}
+                onClick={(e) => handleNavClick(e, '/')}
+              >
+                Home
+              </Link>
+            </div>
+
+            {/* Services Dropdown with Mega Menu */}
+            <div 
+              className="relative transform-gpu"
+              onMouseEnter={handleServicesMouseEnter}
+              onMouseLeave={handleServicesMouseLeave}
+            >
+              <button 
+                className={`text-sm text-white/90 hover:text-white whitespace-nowrap transition-colors duration-200 ease-out tracking-wide flex items-center gap-1 ${audiowide.className}`}
+              >
+                Services
+                <motion.svg 
+                  animate={{ rotate: servicesMenuOpen ? 180 : 0 }}
+                  transition={{ duration: 0.3 }}
+                  className="w-3 h-3" 
+                  fill="none" 
+                  stroke="currentColor" 
+                  viewBox="0 0 24 24"
+                >
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                </motion.svg>
+              </button>
+
+              {/* Mega Menu Dropdown */}
+              <AnimatePresence>
+                {servicesMenuOpen && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: 10 }}
+                    transition={{ duration: 0.2 }}
+                    className="absolute top-full left-0 mt-2 w-[800px] -translate-x-[20%]"
+                    style={{ zIndex: 9999 }}
+                  >
+                    <div 
+                      className="bg-black/95 backdrop-blur-xl border-2 border-purple-500/30 rounded-2xl p-6 shadow-2xl"
+                      style={{
+                        boxShadow: '0 20px 60px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.1)'
+                      }}
+                    >
+                      <div className="grid grid-cols-3 gap-6">
+                        {/* Specialized AI Services Column */}
+                        <div>
+                          <h3 className={`text-xs font-semibold text-purple-400 mb-3 tracking-wider uppercase ${audiowide.className}`}>
+                            Specialized AI
+                          </h3>
+                          <div className="space-y-2">
+                            {aiServices.specialized.map((service) => (
+                              <Link
+                                key={service.href}
+                                href={service.href}
+                                className="block p-3 rounded-lg hover:bg-purple-900/20 border border-transparent hover:border-purple-500/30 transition-all duration-200 group"
+                                onClick={() => setServicesMenuOpen(false)}
+                              >
+                                <div className="flex items-start gap-3">
+                                  <span className="text-2xl">{service.icon}</span>
+                                  <div>
+                                    <div className="text-sm font-medium text-white group-hover:text-purple-300 transition-colors">
+                                      {service.title}
+                                    </div>
+                                    <div className="text-xs text-gray-400 mt-0.5">
+                                      {service.description}
+                                    </div>
+                                  </div>
+                                </div>
+                              </Link>
+                            ))}
+                          </div>
+                        </div>
+
+                        {/* Enterprise Solutions Column */}
+                        <div>
+                          <h3 className={`text-xs font-semibold text-blue-400 mb-3 tracking-wider uppercase ${audiowide.className}`}>
+                            Enterprise Solutions
+                          </h3>
+                          <div className="space-y-2">
+                            {aiServices.enterprise.map((service) => (
+                              <Link
+                                key={service.href}
+                                href={service.href}
+                                className="block p-3 rounded-lg hover:bg-blue-900/20 border border-transparent hover:border-blue-500/30 transition-all duration-200 group"
+                                onClick={() => setServicesMenuOpen(false)}
+                              >
+                                <div className="flex items-start gap-3">
+                                  <span className="text-2xl">{service.icon}</span>
+                                  <div>
+                                    <div className="text-sm font-medium text-white group-hover:text-blue-300 transition-colors">
+                                      {service.title}
+                                    </div>
+                                    <div className="text-xs text-gray-400 mt-0.5">
+                                      {service.description}
+                                    </div>
+                                  </div>
+                                </div>
+                              </Link>
+                            ))}
+                          </div>
+                        </div>
+
+                        {/* Consulting & Support Column */}
+                        <div>
+                          <h3 className={`text-xs font-semibold text-green-400 mb-3 tracking-wider uppercase ${audiowide.className}`}>
+                            Consulting & Support
+                          </h3>
+                          <div className="space-y-2">
+                            {aiServices.consulting.map((service) => (
+                              <Link
+                                key={service.href}
+                                href={service.href}
+                                className="block p-3 rounded-lg hover:bg-green-900/20 border border-transparent hover:border-green-500/30 transition-all duration-200 group"
+                                onClick={() => setServicesMenuOpen(false)}
+                              >
+                                <div className="flex items-start gap-3">
+                                  <span className="text-2xl">{service.icon}</span>
+                                  <div>
+                                    <div className="text-sm font-medium text-white group-hover:text-green-300 transition-colors">
+                                      {service.title}
+                                    </div>
+                                    <div className="text-xs text-gray-400 mt-0.5">
+                                      {service.description}
+                                    </div>
+                                  </div>
+                                </div>
+                              </Link>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* View All Services Link */}
+                      <div className="mt-6 pt-4 border-t border-purple-900/30">
+                        <Link
+                          href="/services"
+                          className="flex items-center justify-center gap-2 text-sm text-purple-400 hover:text-purple-300 transition-colors"
+                          onClick={() => setServicesMenuOpen(false)}
+                        >
+                          <span>View All Services</span>
+                          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                          </svg>
+                        </Link>
+                      </div>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+
+            {/* Other Navigation Links */}
             {[
-              ['Home', '/'],
-              ['What we offer', '/services'],
               ['About Me', '/about'],
               ['My Projects', '/work'],
               ['My Blogs', '/blog'],
               ['FAQs', '/faqs'],
               ['Contact/Checkout', '/contact'],
               ['Pricing', '/pricing']
-            ].map(([text, href], index) => (
+            ].map(([text, href]) => (
               <div key={text} className="transform-gpu">
                 <Link 
                   href={href} 
@@ -280,6 +506,73 @@ export default function Navbar() {
             }}
           >
             <div className="px-6 py-6">
+              {/* Services Expandable Section */}
+              <motion.div
+                initial={{ y: -15, opacity: 0, scale: 0.95 }}
+                animate={{ y: 0, opacity: 1, scale: 1 }}
+                transition={{
+                  duration: 0.4,
+                  ease: [0.25, 0.46, 0.45, 0.94]
+                }}
+                className="mb-4"
+              >
+                <button
+                  onClick={() => setMobileServicesExpanded(!mobileServicesExpanded)}
+                  className={`w-full flex items-center justify-between text-sm text-white/90 hover:text-white py-3 px-4 rounded-lg hover:bg-purple-500/10 transition-all duration-200 border border-white/10 hover:border-purple-500/30 ${audiowide.className}`}
+                >
+                  <span>Services</span>
+                  <motion.svg 
+                    animate={{ rotate: mobileServicesExpanded ? 180 : 0 }}
+                    transition={{ duration: 0.3 }}
+                    className="w-4 h-4" 
+                    fill="none" 
+                    stroke="currentColor" 
+                    viewBox="0 0 24 24"
+                  >
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                  </motion.svg>
+                </button>
+                
+                <AnimatePresence>
+                  {mobileServicesExpanded && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.3 }}
+                      className="overflow-hidden"
+                    >
+                      <div className="mt-2 space-y-1 pl-4">
+                        {[...aiServices.specialized, ...aiServices.enterprise, ...aiServices.consulting].map((service) => (
+                          <Link
+                            key={service.href}
+                            href={service.href}
+                            onClick={() => {
+                              setMobileMenuOpen(false)
+                              setMobileServicesExpanded(false)
+                            }}
+                            className="block py-2 px-3 text-xs text-gray-300 hover:text-white hover:bg-purple-900/20 rounded-lg transition-colors"
+                          >
+                            <span className="mr-2">{service.icon}</span>
+                            {service.title}
+                          </Link>
+                        ))}
+                        <Link
+                          href="/services"
+                          onClick={() => {
+                            setMobileMenuOpen(false)
+                            setMobileServicesExpanded(false)
+                          }}
+                          className="block py-2 px-3 text-xs text-purple-400 hover:text-purple-300 hover:bg-purple-900/20 rounded-lg transition-colors font-semibold"
+                        >
+                          View All Services →
+                        </Link>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </motion.div>
+
               <div className="grid grid-cols-2 gap-3 mb-6">
                 {mobileMenuItems.map(([text, href], index) => (
                   <motion.div
