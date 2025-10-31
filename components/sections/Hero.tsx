@@ -69,6 +69,7 @@ const funFacts = [
 const aiSkills = [
     {
       category: "Enterprise AI Partnerships",
+      icon: "/icons/ai-business.svg",
       skills: [
         { name: "OPENAI", level: 95, icon: "https://w7.pngwing.com/pngs/704/673/png-transparent-openai-chatgpt-logo.png", description: "O4 mini,O3-PRO,GPT 4.5 & DALL-E integration specialist" },
         { name: "ANTHROPIC", level: 92, icon: "https://img.icons8.com/?size=100&id=H5H0mqCCr5AV&format=png&color=000000", description: "Claude 4 Sonnet- 4-Opus implementation" },
@@ -90,6 +91,7 @@ const aiSkills = [
     },
     {
       category: "AI AUTOMATION TOOLS",
+      icon: "/icons/automation.svg",
       skills: [
         { name: "N8N", level: 96, icon: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQp6N3WMrTL7TngeitkbvpSLQm0UwZt-NLCcapwG2jQhETkGCmr1QebGii7Ni4BuMIY1Qg&usqp=CAU", description: "Enterprise workflow automation" },
         { name: "MAKE.COM", level: 94, icon: "https://cdn.freelogovectors.net/wp-content/uploads/2023/11/make-logo-freelogovectors.net_.png", description: "Advanced integrated workflows" },
@@ -105,6 +107,7 @@ const aiSkills = [
     },
     {
       category: "LLM Expertise & Deployment",
+      icon: "/icons/training.svg",
       skills: [
         { name: "OLLAMA", level: 94, icon: "https://images.seeklogo.com/logo-png/59/2/ollama-logo-png_seeklogo-593420.png", description: "Local LLM deployment & optimization" },
         { name: "OPENROUTER", level: 92, icon: "https://images.seeklogo.com/logo-png/61/2/openrouter-logo-png_seeklogo-611674.png", description: "Multi-model routing & fallbacks" },
@@ -116,6 +119,7 @@ const aiSkills = [
     },
     {
       category: "AI Integration Technologies",
+      icon: "/icons/integration.svg",
       skills: [
         { name: "LANGCHAIN", level: 94, icon: "https://images.seeklogo.com/logo-png/61/1/langchain-icon-logo-png_seeklogo-611655.png", description: "Advanced agent frameworks" },
         { name: "LLAMAINDEX", level: 91, icon: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcStMP8S3VbNCqOQd7QQQcbvC_FLa1HlftCiJw&s", description: "RAG & knowledge retrieval" },
@@ -128,6 +132,7 @@ const aiSkills = [
     },
     {
       category: "AI VOICE AGENTS",
+      icon: "/icons/voice.svg",
       skills: [
         { name: "ELEVEN LABS", level: 95, icon: "https://www.drupal.org/files/project-images/elevenlabs.png", description: "Realistic voice synthesis & cloning" },
         { name: "GOOGLE SPEECH", level: 93, icon: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS53Dp2fSoxMy2QZZJSw-BRl6Elna-20PeTmw&s", description: "Advanced speech recognition & TTS" },
@@ -140,30 +145,32 @@ const aiSkills = [
     },
     {
       category: "AI Training & Optimization",
+      icon: "/icons/analytics-chart.svg",
       skills: [
-        { name: "MODEL FINE-TUNING", level: 90, icon: "⚙️", description: "Custom model adaptation" },
-        { name: "PROMPT ENGINEERING", level: 93, icon: "✨", description: "Advanced prompt techniques" },
-        { name: "INFERENCE OPTIMIZATION", level: 91, icon: "⚡", description: "Latency & throughput tuning" },
-        { name: "QUANTIZATION", level: 87, icon: "📉", description: "Model size & performance balancing" }
+        { name: "MODEL FINE-TUNING", level: 90, icon: "/icons/settings.svg", description: "Custom model adaptation" },
+        { name: "PROMPT ENGINEERING", level: 93, icon: "/icons/sparkle.svg", description: "Advanced prompt techniques" },
+        { name: "INFERENCE OPTIMIZATION", level: 91, icon: "/icons/zap.svg", description: "Latency & throughput tuning" },
+        { name: "QUANTIZATION", level: 87, icon: "/icons/trending-down.svg", description: "Model size & performance balancing" }
       ]
     },
     {
       category: "Enterprise AI Solutions",
+      icon: "/icons/consulting.svg",
       skills: [
-        { name: "MULTI-AGENT SYSTEMS", level: 92, icon: "👥", description: "Collaborative AI workflows" },
-        { name: "CUSTOM AI WORKFLOWS", level: 89, icon: "🔧", description: "Business process integration" },
-        { name: "REAL-TIME PROCESSING", level: 91, icon: "⏱️", description: "Streaming & event processing" },
-        { name: "AI SECURITY & PRIVACY", level: 94, icon: "🔐", description: "Enterprise-grade safeguards" }
+        { name: "MULTI-AGENT SYSTEMS", level: 92, icon: "/icons/users.svg", description: "Collaborative AI workflows" },
+        { name: "CUSTOM AI WORKFLOWS", level: 89, icon: "/icons/workflow.svg", description: "Business process integration" },
+        { name: "REAL-TIME PROCESSING", level: 91, icon: "/icons/clock.svg", description: "Streaming & event processing" },
+        { name: "AI SECURITY & PRIVACY", level: 94, icon: "/icons/lock.svg", description: "Enterprise-grade safeguards" }
       ]
     }
 ]
 
 const workProcess = [
-    { step: "01", title: "AI-Powered Discovery", description: "Using NLP to analyze requirements and generate optimal tech stack recommendations", icon: "🧠", aiFeature: "Semantic Analysis" },
-    { step: "02", title: "Design & Architecture", description: "Creating scalable solutions with AI-assisted architecture pattern recommendations", icon: "⚡", aiFeature: "Pattern Recognition" },
-    { step: "03", title: "AI-Enhanced Development", description: "Leveraging LLM pair programming and automated code quality checks", icon: "🛠️", aiFeature: "Code Generation" },
-    { step: "04", title: "Intelligent Testing", description: "Automated test generation and predictive bug detection using machine learning", icon: "🔍", aiFeature: "Anomaly Detection" },
-    { step: "05", title: "Smart Deployment", description: "Continuous optimization with AI-powered performance monitoring and enhancement", icon: "🚀", aiFeature: "Predictive Scaling" }
+    { step: "01", title: "AI-Powered Discovery", description: "Using NLP to analyze requirements and generate optimal tech stack recommendations", icon: "/icons/analytics-chart.svg", aiFeature: "Semantic Analysis" },
+    { step: "02", title: "Design & Architecture", description: "Creating scalable solutions with AI-assisted architecture pattern recommendations", icon: "/icons/design.svg", aiFeature: "Pattern Recognition" },
+    { step: "03", title: "AI-Enhanced Development", description: "Leveraging LLM pair programming and automated code quality checks", icon: "/icons/web-dev.svg", aiFeature: "Code Generation" },
+    { step: "04", title: "Intelligent Testing", description: "Automated test generation and predictive bug detection using machine learning", icon: "/icons/training.svg", aiFeature: "Anomaly Detection" },
+    { step: "05", title: "Smart Deployment", description: "Continuous optimization with AI-powered performance monitoring and enhancement", icon: "/icons/automation.svg", aiFeature: "Predictive Scaling" }
 ]
 
 export default function Hero() {

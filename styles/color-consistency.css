@@ -47,6 +47,7 @@ body {
   backdrop-filter: blur(16px) !important;
   -webkit-backdrop-filter: blur(16px) !important;
   transition: background-color 0.3s ease, backdrop-filter 0.3s ease !important;
+  overflow: visible !important;
 }
 
 .navbar.scrolled {
@@ -60,6 +61,7 @@ body {
   -webkit-backdrop-filter: blur(20px) !important;
   box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
   transition: background-color 0.3s ease, border-color 0.3s ease, backdrop-filter 0.3s ease !important;
+  overflow: visible !important;
 }
 
 .navbar.scrolled .navbar-inner {

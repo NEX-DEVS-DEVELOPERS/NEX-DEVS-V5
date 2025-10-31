@@ -4,6 +4,7 @@ import { motion, AnimatePresence, Variants } from 'framer-motion'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useState, useMemo, useCallback, useEffect, useRef, memo } from 'react'
+import type { CSSProperties } from 'react'
 import { useIsMobile } from '@/frontend/utils/deviceDetection'
 import NeuralNetwork from '@/frontend/components/animations/NeuralNetwork'
 import { audiowide, vt323 } from '@/frontend/utils/fonts'
@@ -25,6 +26,7 @@ interface Skill {
 
 interface SkillSet {
   category: string;
+  icon?: string;
   skills: Skill[];
 }
 
@@ -262,7 +264,7 @@ const HeroClient = memo(function HeroClient({ expertise, funFacts, aiSkills, wor
         <div
           ref={neuralLineRef}
           className="absolute inset-x-4 inset-y-4 sm:inset-x-8 sm:inset-y-8 pointer-events-none z-10"
-          style={{ '--glow-intensity': '0.3' } as React.CSSProperties}
+          style={{ '--glow-intensity': '0.3' } as CSSProperties}
         >
           <svg className="absolute inset-0 w-full h-full" style={{ overflow: 'visible' }}>
             <defs>
@@ -295,43 +297,25 @@ const HeroClient = memo(function HeroClient({ expertise, funFacts, aiSkills, wor
         </div>
       )}
 
-      <div className="absolute inset-0 z-[0] pointer-events-none overflow-hidden opacity-10">
-        <div className="absolute inset-0 flex items-center justify-center">
-          <Image
-            src="https://www.langflow.org/_next/image?url=%2Fimages%2Fdialog-api.png&w=1920&q=75&dpl=dpl_61CbaxayM8My3RQJ5dKv9E7f3oq1"
-            alt="Background Effect"
-            width={100}
-            height={120}
-            className="object-contain opacity-20 scale-75 mix-blend-luminosity"
-            priority
-          />
-        </div>
+      <div className="absolute inset-0 z-[-2] bg-[#020202]" />
+      <div className="absolute inset-0 z-[-1] pointer-events-none overflow-hidden">
+        <div className="absolute inset-[-20%] bg-[radial-gradient(circle_at_top,_rgba(147,51,234,0.18)_0%,_rgba(12,10,24,0)_60%)] blur-[120px]" />
+        <div className="absolute inset-[-10%] bg-[radial-gradient(circle_at_bottom,_rgba(59,130,246,0.14)_0%,_rgba(12,10,24,0)_65%)] blur-[140px]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/15 to-black/80" />
       </div>
 
-      {/* Conditional neural network - only on desktop for better mobile performance */}
       {!isMobile && (
         <div className="absolute inset-0 z-[1] pointer-events-none overflow-hidden">
           <NeuralNetwork
             color="#a855f7"
-            lineColor="#8b5cf6"
-            pointCount={40} // Reduced point count
-            connectionRadius={200} // Reduced radius
-            speed={0.3} // Reduced speed
+            lineColor="#7c3aed"
+            pointCount={68}
+            connectionRadius={220}
+            speed={0.2}
             containerBounds={true}
           />
         </div>
       )}
-
-      <div className="fixed inset-0 bg-[#050509]/85 z-[-2] gradient-bg" />
-      <div className="absolute inset-0 bg-gradient-to-b from-[#050509]/60 via-[#07051a]/60 to-[#050509]/60 opacity-70 z-[-1] gradient-bg" />
-      
-      <div className="absolute inset-0 overflow-hidden z-[-1]">
-        <div className="absolute inset-0 z-0" style={{ background: 'radial-gradient(circle, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.85) 100%)' }}></div>
-        <div className="absolute top-0 right-1/4 w-[500px] h-[500px] bg-purple-500/10 rounded-full blur-[120px]"></div>
-        <div className="absolute bottom-0 left-1/4 w-[400px] h-[400px] bg-indigo-900/15 rounded-full"></div>
-        {/* <div className="absolute top-1/2 right-1/2 translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-violet-900/10 rounded-full"></div> */}
-        <div className="absolute inset-0 bg-gradient-to-tr from-black/70 via-purple-950/5 to-black/70 opacity-80"></div>
-      </div>
 
       <div className="max-w-7xl mx-auto px-6 sm:px-8 grid grid-cols-1 lg:grid-cols-2 gap-10 sm:gap-16 relative z-[1] overflow-x-hidden content-stable">
         <motion.div 
@@ -433,53 +417,36 @@ const HeroClient = memo(function HeroClient({ expertise, funFacts, aiSkills, wor
             variants={staggeredFadeInVariant}
           >
             <h3 className="text-lg sm:text-xl font-semibold text-white/90 px-1 mb-2 sm:mb-4 flex items-center gap-2">
-              How I Work
-              <span className="text-xs text-purple-400 bg-purple-500/10 px-2 py-0.5 rounded-full border border-purple-500/30">AI-Enhanced</span>
+              How We Work
+              <span className="text-xs text-purple-300 bg-purple-500/10 px-2 py-0.5 rounded-full border border-purple-500/30">AI-Enhanced</span>
             </h3>
-            
-            <div className="relative">
-              <div className="absolute left-[20px] sm:left-[24px] top-[40px] bottom-[20px] w-[2px] bg-gradient-to-b from-blue-400/20 via-blue-500/40 to-blue-400/20 z-0 hidden sm:block">
-                <div className="absolute inset-0 bg-blue-500/50 animate-pulse"></div>
-                {[0, 1, 2, 3].map((i) => (
-                  <div key={i} className="absolute left-[-4px] w-[10px] h-[10px] rounded-full bg-blue-500/80 shadow-[0_0_8px_rgba(59,130,246,0.8)]" style={{ top: `calc(${i * 25}% + ${i * 25}px)` }}>
-                    <div className="absolute inset-0 rounded-full bg-blue-400 animate-ping opacity-50"></div>
+
+            <div className="grid grid-cols-1 gap-3">
+              {workProcess.map((process, index) => (
+                <motion.div
+                  key={process.step}
+                  variants={fadeInUpVariant}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.18, delay: index * 0.05, ease: [0.22, 1, 0.36, 1] }}
+                  className="group relative flex items-start gap-3 rounded-xl border border-white/10 bg-black/35 p-4 transition-colors duration-300 hover:border-purple-400/40 hover:bg-black/45"
+                >
+                  <div className="flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-md border border-white/10 bg-white/[0.04] group-hover:border-purple-400/50">
+                    <Image src={process.icon} alt={`${process.title} icon`} width={28} height={28} className="h-6 w-6 sm:h-7 sm:w-7 object-contain" loading="lazy" />
                   </div>
-                ))}
-              </div>
-              
-              <div className="grid grid-cols-1 gap-2 sm:gap-3">
-                {workProcess.map((process, index) => (
-                  <motion.div
-                    key={process.step}
-                    variants={fadeInUpVariant}
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.2, delay: index * 0.1, ease: [0.22, 1, 0.36, 1] }}
-                    className="flex items-start gap-2 sm:gap-3 p-2.5 sm:p-4 rounded-xl transition-all bg-black/40 hover:bg-black/50 relative z-10 h-[88px] sm:h-[100px] group border border-purple-500/20 hover:border-purple-500/30"
-                  >
-                    <div className="flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 rounded-lg bg-purple-500/10 border border-purple-500/20 shrink-0 relative">
-                      <span className="text-base sm:text-xl group-hover:scale-110 transition-transform duration-300">{process.icon}</span>
-                      <div className="absolute left-1/2 bottom-[-20px] w-[6px] h-[6px] rounded-full bg-blue-500/80 transform -translate-x-1/2 sm:hidden shadow-[0_0_5px_rgba(59,130,246,0.7)]"></div>
-                      <div className="absolute left-1/2 top-[90%] h-[16px] w-[1px] bg-gradient-to-b from-blue-500/60 to-blue-500/0 transform -translate-x-1/2 sm:hidden"></div>
-                    </div>
-                    <div className="space-y-0.5 sm:space-y-1 min-w-0 flex-1">
-                      <div className="flex items-center gap-2 justify-between">
-                        <div className="flex items-center gap-2">
-                          <span className="text-xs font-medium text-purple-400/80">{process.step}</span>
-                          <h4 className="font-medium text-sm sm:text-base text-white/90">{process.title}</h4>
-                        </div>
-                        <span className="text-[10px] bg-purple-500/10 text-purple-300 px-1.5 py-0.5 rounded-full border border-purple-500/20 hidden sm:block">{process.aiFeature}</span>
+                  <div className="flex-1 min-w-0 space-y-1">
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="flex items-center gap-2">
+                        <span className="text-xs font-semibold text-purple-300/80">{process.step}</span>
+                        <h4 className="font-medium text-sm sm:text-base text-white/90">{process.title}</h4>
                       </div>
-                      <p className="text-xs sm:text-sm text-gray-400 leading-relaxed line-clamp-2">{process.description}</p>
+                      <span className="hidden sm:inline-flex items-center rounded-full border border-purple-400/30 bg-purple-500/10 px-2 py-0.5 text-[11px] text-purple-200">{process.aiFeature}</span>
                     </div>
-                    <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none">
-                      <div className="absolute inset-0 rounded-xl bg-gradient-to-r from-purple-600/0 via-purple-600/5 to-purple-600/0"></div>
-                    </div>
-                  </motion.div>
-                ))}
-              </div>
-              <div className="absolute left-[20px] top-[35px] bottom-[20px] w-[1px] bg-gradient-to-b from-blue-400/10 via-blue-500/30 to-blue-400/10 z-0 sm:hidden"></div>
+                    <p className="text-xs sm:text-sm text-gray-400 leading-relaxed">{process.description}</p>
+                  </div>
+                </motion.div>
+              ))}
             </div>
           </motion.div>
 
@@ -553,38 +520,45 @@ const HeroClient = memo(function HeroClient({ expertise, funFacts, aiSkills, wor
               <div className="h-full w-full p-3 sm:p-5 relative z-10">
                 <div className="h-full flex flex-col justify-between">
                   <div className="flex items-center justify-between mb-2 sm:mb-4">
-                    <h3 className="text-sm sm:text-base font-medium flex items-center gap-1.5 sm:gap-2">
-                      <span className="text-white/90">{currentSkillSet.category}</span>
-                      <motion.span animate={{ rotate: [0, 5, 0, -5, 0] }} transition={{ duration: 1.5, repeat: Infinity, repeatDelay: 3 }} className="text-white/70">
-                        {currentSkillSet.category === "Enterprise AI Partnerships" ? "🤝" : currentSkillSet.category === "LLM Expertise & Deployment" ? "🦙" : currentSkillSet.category === "AI Integration Technologies" ? "⛓️" : currentSkillSet.category === "AI Training & Optimization" ? "⚙️" : "👥"}
-                      </motion.span>
-                    </h3>
                     <div className="flex items-center gap-2 sm:gap-3">
-                      <div className="flex items-center gap-1.5">
-                        <span className="text-[10px] text-white/80 font-medium">{isAutoAnimating ? "Auto" : "Manual"}</span>
+                      {currentSkillSet.icon && (
+                        <Image
+                          src={currentSkillSet.icon}
+                          alt={`${currentSkillSet.category} icon`}
+                          width={24}
+                          height={24}
+                          className="h-5 w-5 sm:h-6 sm:w-6 object-contain opacity-80"
+                          loading="lazy"
+                        />
+                      )}
+                      <h3 className="text-sm sm:text-base font-medium text-white/90">{currentSkillSet.category}</h3>
+                    </div>
+                    <div className="flex items-center gap-1.5 sm:gap-2">
+                      <div className="flex items-center gap-1">
                         <motion.button
                           onClick={toggleAutoAnimation}
-                          className="relative h-6 rounded-full transition-all duration-300 overflow-hidden flex items-center px-1 border"
-                          style={{
-                            background: isAutoAnimating ? 'rgba(139, 92, 246, 0.15)' : 'rgba(255, 255, 255, 0.05)',
-                            width: '36px',
-                            borderColor: isAutoAnimating ? 'rgba(139, 92, 246, 0.5)' : 'rgba(255, 255, 255, 0.2)'
-                          }}
+                          className={`relative flex h-[14px] w-[26px] items-center rounded-full border transition-colors duration-200 focus:outline-none ${isAutoAnimating ? 'border-purple-400/50 bg-purple-500/15' : 'border-white/20 bg-white/5'}`}
+                          aria-pressed={isAutoAnimating}
+                          title={isAutoAnimating ? "Auto rotation enabled" : "Manual control"}
                         >
-                          <motion.div
-                            animate={{ x: isAutoAnimating ? 18 : 0, backgroundColor: isAutoAnimating ? 'rgba(139, 92, 246, 0.9)' : 'rgba(255, 255, 255, 0.5)' }}
-                            transition={{ duration: 0.3 }}
-                            className="absolute w-4 h-4 rounded-full"
+                          <motion.span
+                            initial={false}
+                            animate={{
+                              x: isAutoAnimating ? 13 : 1.5,
+                              backgroundColor: isAutoAnimating ? 'rgba(168,85,247,0.9)' : 'rgba(226,232,240,0.85)'
+                            }}
+                            transition={{ type: 'spring', stiffness: 400, damping: 26 }}
+                            className="inline-flex h-[9px] w-[9px] rounded-full"
                           />
-                          <span className="sr-only">{isAutoAnimating ? 'Auto mode' : 'Manual mode'}</span>
+                          <span className="sr-only">Toggle auto rotation</span>
                         </motion.button>
                       </div>
-                      <div className="flex gap-1 sm:gap-1.5">
-                        <motion.button onClick={prevSkillSet} whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="p-1 sm:p-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 hover:border-purple-500/30 transition-all duration-300 group" aria-label="Previous skill set">
-                          <span className="text-xs sm:text-sm text-white/70 group-hover:text-white/90 transition-colors">←</span>
+                      <div className="flex gap-0.5 sm:gap-1">
+                        <motion.button onClick={prevSkillSet} whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="p-1 rounded border border-white/10 bg-white/5 hover:border-purple-400/30 hover:bg-white/8 transition-colors duration-150" aria-label="Previous skill set">
+                          <span className="text-[11px] text-white/70">←</span>
                         </motion.button>
-                        <motion.button onClick={nextSkillSet} whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="p-1 sm:p-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 hover:border-purple-500/30 transition-all duration-300 group" aria-label="Next skill set">
-                          <span className="text-xs sm:text-sm text-white/70 group-hover:text-white/90 transition-colors">→</span>
+                        <motion.button onClick={nextSkillSet} whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="p-1 rounded border border-white/10 bg-white/5 hover:border-purple-400/30 hover:bg-white/8 transition-colors duration-150" aria-label="Next skill set">
+                          <span className="text-[11px] text-white/70">→</span>
                         </motion.button>
                       </div>
                     </div>
@@ -606,6 +580,8 @@ const HeroClient = memo(function HeroClient({ expertise, funFacts, aiSkills, wor
                               <div className={`skill-icon ${typeof skill.icon === 'string' && skill.icon.startsWith('http') ? 'w-10 h-10 bg-white' : 'w-10 h-10 bg-black/10'} flex items-center justify-center rounded-md border border-purple-500/30 transition-colors duration-200 p-1`}>
                                 {typeof skill.icon === 'string' && skill.icon.startsWith('http') ? (
                                   <img src={skill.icon} alt={skill.name} className="w-8 h-8 object-contain" loading="lazy" />
+                                ) : typeof skill.icon === 'string' && skill.icon.startsWith('/icons') ? (
+                                  <Image src={skill.icon} alt={skill.name} width={20} height={20} className="w-5 h-5 object-contain invert opacity-80" loading="lazy" />
                                 ) : (
                                   <span className="text-lg">{skill.icon}</span>
                                 )}
@@ -642,12 +618,19 @@ const HeroClient = memo(function HeroClient({ expertise, funFacts, aiSkills, wor
                     </AnimatePresence>
                   </div>
 
-                  <div className="flex justify-center gap-1.5 pt-2">
-                    {aiSkills.map((_, idx: number) => (
-                      <button key={idx} onClick={() => setActiveSkillSet(idx)} className="group flex flex-col items-center" aria-label={`Go to skill set ${idx + 1}`}>
-                        <div className={`h-0.5 rounded-full transition-all duration-200 ${idx === activeSkillSet ? 'bg-purple-500 w-5' : 'bg-white/10 group-hover:bg-white/20 w-2.5'}`} />
-                      </button>
-                    ))}
+                  <div className="flex justify-center gap-1.5 pt-1.5 mt-1">
+                    {aiSkills.map((set, idx: number) => {
+                      const isActive = idx === activeSkillSet;
+                      return (
+                        <button
+                          key={set.category}
+                          onClick={() => setActiveSkillSet(idx)}
+                          className={`h-1.5 w-1.5 rounded-full border transition-all duration-150 focus:outline-none ${isActive ? 'border-purple-400/80 bg-purple-500 shadow-[0_0_6px_rgba(168,85,247,0.4)]' : 'border-white/20 bg-white/10 hover:border-purple-400/50 hover:bg-purple-500/20'}`}
+                          aria-label={`View ${set.category}`}
+                          aria-pressed={isActive}
+                        />
+                      );
+                    })}
                   </div>
                 </div>
               </div>
@@ -688,7 +671,7 @@ const HeroClient = memo(function HeroClient({ expertise, funFacts, aiSkills, wor
                   <div className="flex flex-col items-center text-center space-y-2 w-full">
                     <div className="w-12 h-12 bg-gradient-to-b from-white to-gray-100 rounded-lg border border-purple-500/30 flex items-center justify-center mb-2 overflow-hidden transition-shadow duration-300 p-0">
                       {skill.imageUrl ? (
-                        <Image src={skill.imageUrl} alt={skill.title} width={36} height={36} className="w-10 h-10 object-contain transition-transform duration-300" unoptimized={skill.imageUrl.startsWith('http')} />
+                        <Image src={skill.imageUrl} alt={skill.title} width={36} height={36} className="w-10 h-10 object-contain transition-transform duration-300" unoptimized={skill.imageUrl.startsWith('http')} loading="lazy" />
                       ) : (
                         <div className="w-10 h-10 bg-white rounded-md flex items-center justify-center">
                           <div className="w-6 h-6 bg-purple-500/20 rounded-md" />

@@ -144,6 +144,26 @@ export default function RootLayout({
               .mobile-device [class*="overlay"]:not([class*="project"]):not([class*="gallery"]) {
                 pointer-events: none !important;
               }
+              
+              /* CRITICAL: Force chatbot header buttons to be compact like second image */
+              #chat-window header button,
+              .nexious-chat-container header button,
+              [class*="chatbot"] header button {
+                height: 28px !important;
+                width: 28px !important;
+                min-height: 28px !important;
+                min-width: 28px !important;
+                max-height: 28px !important;
+                max-width: 28px !important;
+              }
+              
+              /* Adjust icon sizes inside header buttons */
+              #chat-window header button svg,
+              .nexious-chat-container header button svg,
+              [class*="chatbot"] header button svg {
+                width: 14px !important;
+                height: 14px !important;
+              }
             \`;
             document.head.appendChild(style);
           }

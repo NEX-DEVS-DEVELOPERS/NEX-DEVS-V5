@@ -40,6 +40,59 @@ const businessBenefits = [
   }
 ]
 
+// Specialized AI Services
+const specializedServices = [
+  {
+    title: "AI-Powered Automation",
+    description: "Intelligent RPA, IPA, and workflow automation that transforms business operations",
+    icon: "🤖",
+    link: "/services/ai-automation",
+    gradient: "from-purple-500/20 to-indigo-500/20"
+  },
+  {
+    title: "Custom AI Models",
+    description: "Bespoke AI model development and LLM fine-tuning for unique business needs",
+    icon: "🧠",
+    link: "/services/ai-model-development",
+    gradient: "from-blue-500/20 to-cyan-500/20"
+  },
+  {
+    title: "AI Integration & Migration",
+    description: "Seamless AI system integration and migration to modern AI platforms",
+    icon: "🔌",
+    link: "/services/ai-integration-migration",
+    gradient: "from-green-500/20 to-emerald-500/20"
+  },
+  {
+    title: "White-label AI Solutions",
+    description: "AI products and tools agencies can rebrand and offer to their clients",
+    icon: "🏷️",
+    link: "/services/white-label-ai",
+    gradient: "from-pink-500/20 to-rose-500/20"
+  },
+  {
+    title: "AI Analytics & Reporting",
+    description: "Predictive analytics, intelligent dashboards, and automated insights",
+    icon: "📊",
+    link: "/services/ai-analytics",
+    gradient: "from-orange-500/20 to-amber-500/20"
+  },
+  {
+    title: "AI Consulting & Strategy",
+    description: "Expert guidance for AI readiness, strategy, and successful implementation",
+    icon: "💼",
+    link: "/services/ai-consulting",
+    gradient: "from-violet-500/20 to-purple-500/20"
+  },
+  {
+    title: "AI Support & Training",
+    description: "Ongoing maintenance, optimization, and team training for AI systems",
+    icon: "🎓",
+    link: "/services/ai-support-training",
+    gradient: "from-teal-500/20 to-cyan-500/20"
+  }
+]
+
 // Advanced technology features
 const advancedFeatures = [
   {
@@ -1223,6 +1276,87 @@ export default function BusinessHero() {
               </motion.div>
             ))}
           </div>
+        </motion.div>
+        
+        {/* Specialized AI Services Section - NEW */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.7 }}
+          className="mt-16 sm:mt-24"
+        >
+          <div className="text-center mb-8 sm:mb-12">
+            <h2 className="text-2xl sm:text-4xl font-bold text-white mb-3">
+              <span className={audiowide.className}>
+                Specialized <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-indigo-500">AI Services</span>
+              </span>
+            </h2>
+            <p className="text-sm sm:text-lg text-gray-300 max-w-3xl mx-auto">
+              Comprehensive AI solutions tailored to your specific business needs - from automation to custom AI development
+            </p>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+            {specializedServices.map((service, index) => (
+              <Link href={service.link} key={service.title}>
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.8 + index * 0.1 }}
+                  className={`group bg-gradient-to-br ${service.gradient} backdrop-blur-lg rounded-xl p-5 sm:p-6 relative overflow-hidden cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-purple-500/20 ${
+                    index % 7 === 0 ? 'neon-border-purple-base' :
+                    index % 7 === 1 ? 'neon-border-blue-base' :
+                    index % 7 === 2 ? 'neon-border-green-base' :
+                    index % 7 === 3 ? 'neon-border-pink-base' :
+                    index % 7 === 4 ? 'neon-border-orange-base' :
+                    index % 7 === 5 ? 'neon-border-violet-base' :
+                    'neon-border-cyan-base'
+                  }`}
+                >
+                  {/* Background glow effect */}
+                  <div className="absolute inset-0 bg-gradient-to-br from-purple-500/0 via-purple-500/5 to-blue-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                  
+                  {/* Content */}
+                  <div className="relative z-10">
+                    <div className="w-12 h-12 sm:w-14 sm:h-14 flex items-center justify-center rounded-xl bg-black/40 border border-purple-500/30 mb-4 text-2xl sm:text-3xl group-hover:scale-110 group-hover:rotate-3 transition-all duration-300">
+                      {service.icon}
+                    </div>
+                    
+                    <h3 className="text-lg sm:text-xl font-bold text-white mb-2 group-hover:text-purple-200 transition-colors">
+                      {service.title}
+                    </h3>
+                    
+                    <p className="text-sm sm:text-base text-gray-300 mb-4 group-hover:text-gray-200 transition-colors">
+                      {service.description}
+                    </p>
+                    
+                    <div className="flex items-center gap-2 text-purple-300 group-hover:text-purple-200 font-medium text-sm">
+                      <span>Learn More</span>
+                      <span className="transform group-hover:translate-x-1 transition-transform duration-300">→</span>
+                    </div>
+                  </div>
+                  
+                  {/* Hover corner accent */}
+                  <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-br from-purple-500/20 to-transparent rounded-bl-full opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                </motion.div>
+              </Link>
+            ))}
+          </div>
+          
+          {/* CTA for all services */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 1.5 }}
+            className="mt-8 text-center"
+          >
+            <Link href="/services">
+              <Button className="bg-purple-700 hover:bg-purple-800 text-white px-6 py-5 h-auto text-base rounded-lg shadow-lg shadow-purple-900/30">
+                View All AI Services
+                <span className="ml-2">→</span>
+              </Button>
+            </Link>
+          </motion.div>
         </motion.div>
         
         {/* NEX-SHFT Methodology Flowchart */}
